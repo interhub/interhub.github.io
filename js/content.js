@@ -176,7 +176,7 @@ window.SITE_CONTENT = {
       clusters: [
         { title: "ИИ и автоматизация", emphasis: true, chips: ["Claude Code", "AI Agents", "Prompt Engineering", "N8N", "Cursor", "AI workflow automation"] },
         { title: "Фронтенд и мобильное", chips: ["React", "React Native", "SPA", "TypeScript", "Zustand", "Expo"] },
-        { title: "Backend и данные", chips: ["Node.js", "Nest.js", "Next.js", "PostgreSQL", "MongoDB", "Supabase", "Redis", "RabbitMQ", "Microservices"] },
+        { title: "Backend и данные", chips: ["Go", "Node.js", "Nest.js", "Next.js", "PostgreSQL", "MongoDB", "Supabase", "Redis", "RabbitMQ", "Microservices"] },
         { title: "DevOps и облако", chips: ["Docker", "Dokploy", "CI/CD", "Google Cloud", "AWS", "Grafana", "Loki", "Nginx", "Traefik"] },
       ],
       management: {
@@ -383,7 +383,7 @@ window.SITE_CONTENT = {
       clusters: [
         { title: "AI & Automation", emphasis: true, chips: ["Claude Code", "AI Agents", "Prompt Engineering", "N8N", "Cursor", "AI workflow automation"] },
         { title: "Frontend & Mobile", chips: ["React", "React Native", "SPA", "TypeScript", "Zustand", "Expo"] },
-        { title: "Backend & Data", chips: ["Node.js", "Nest.js", "Next.js", "PostgreSQL", "MongoDB", "Supabase", "Redis", "RabbitMQ", "Microservices"] },
+        { title: "Backend & Data", chips: ["Go", "Node.js", "Nest.js", "Next.js", "PostgreSQL", "MongoDB", "Supabase", "Redis", "RabbitMQ", "Microservices"] },
         { title: "DevOps & Cloud", chips: ["Docker", "Dokploy", "CI/CD", "Google Cloud", "AWS", "Grafana", "Loki", "Nginx", "Traefik"] },
       ],
       management: {
@@ -589,7 +589,7 @@ window.SITE_CONTENT = {
       clusters: [
         { title: "AI 与自动化", emphasis: true, chips: ["Claude Code", "AI Agents", "Prompt Engineering", "N8N", "Cursor", "AI workflow automation"] },
         { title: "前端与移动端", chips: ["React", "React Native", "SPA", "TypeScript", "Zustand", "Expo"] },
-        { title: "后端与数据", chips: ["Node.js", "Nest.js", "Next.js", "PostgreSQL", "MongoDB", "Supabase", "Redis", "RabbitMQ", "Microservices"] },
+        { title: "后端与数据", chips: ["Go", "Node.js", "Nest.js", "Next.js", "PostgreSQL", "MongoDB", "Supabase", "Redis", "RabbitMQ", "Microservices"] },
         { title: "DevOps 与云", chips: ["Docker", "Dokploy", "CI/CD", "Google Cloud", "AWS", "Grafana", "Loki", "Nginx", "Traefik"] },
       ],
       management: {
