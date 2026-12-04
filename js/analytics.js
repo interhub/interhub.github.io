@@ -4,7 +4,8 @@
    Metrika goal                nana800 event
    - contact_click             contact_clicked {contact_channel} plus
                                telegram_clicked / email_clicked / phone_clicked /
-                               linkedin_clicked: any way to reach Stepan
+                               linkedin_clicked / instagram_clicked: any way to
+                               reach Stepan
    - contact_linkedin          (covered by linkedin_clicked)
    - cta_contact               contact_cta_clicked: links and buttons to #contact
    - cta_projects              projects_cta_clicked: links and buttons to #work
@@ -39,6 +40,7 @@
     if (/^tel:/i.test(href)) return "phone";
     if (/(^|\/\/)(www\.)?t\.me\//i.test(href)) return "telegram";
     if (/linkedin\.com\//i.test(href)) return "linkedin";
+    if (/instagram\.com\//i.test(href)) return "instagram";
     return null;
   }
 
