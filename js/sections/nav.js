@@ -73,6 +73,7 @@
         var b = el("button", {
           class: "lang__btn" + (lng.code === t.meta.lang ? " is-active" : ""),
           type: "button",
+          "data-lang": lng.code,
         }, [lng.label]);
         b.addEventListener("click", function () { window.SITE_APP.setLang(lng.code); closeMenu(); });
         return b;
