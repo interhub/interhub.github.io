@@ -99,19 +99,26 @@
     }
   }
 
+  /* The contact block counts as reached when 35% of it is on screen, or when it
+     fills 35% of the screen: on a phone the block is taller than the screen */
+  function contactReached(entry) {
+    if (!entry.isIntersecting) return false;
+    return entry.intersectionRatio >= 0.35 || entry.intersectionRect.height >= 0.35 * window.innerHeight;
+  }
+
   function watchContactSection() {
     var section = document.getElementById("contact");
     if (!section || !("IntersectionObserver" in window)) return;
     var observer = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) {
+        if (contactReached(entries[i])) {
           goal("contact_section_view");
           track("section_viewed", { section: "contact" });
           observer.disconnect();
           return;
         }
       }
-    }, { threshold: 0.35 });
+    }, { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35] });
     observer.observe(section);
   }
 
