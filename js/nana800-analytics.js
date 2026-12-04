@@ -259,6 +259,20 @@
     return "other";
   }
 
+  /* Country of the browser language settings: "ru-RU" gives RU, "zh-Hans-CN" gives CN.
+     The analytics server does not resolve a country from the address, so this is
+     the country breakdown of the dashboard */
+  function getBrowserCountry() {
+    var tags = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < tags.length; i++) {
+      var parts = String(tags[i]).split("-");
+      for (var j = 1; j < parts.length; j++) {
+        if (/^[A-Za-z]{2}$/.test(parts[j])) return parts[j].toUpperCase();
+      }
+    }
+    return "";
+  }
+
   function getDevice() {
     var ua = navigator.userAgent;
     /* iPadOS Safari presents itself as a Mac with a touch screen */
@@ -271,6 +285,7 @@
       os: os,
       browser: getBrowser(ua),
       language: navigator.language || "",
+      browser_country: getBrowserCountry(),
       screen_width: String(window.screen.width),
       screen_height: String(window.screen.height)
     };
