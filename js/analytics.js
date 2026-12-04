@@ -1,12 +1,17 @@
-/* Yandex Metrika goals of the site (counter 112497058).
-   - contact_click: any way to reach Stepan (Telegram, email, phone, LinkedIn),
-     params channel + place (section of the page where the link was clicked).
-   - contact_linkedin: LinkedIn click (Metrika's built-in goals cover only
-     messenger, email and phone).
-   - cta_projects / cta_contact: buttons and links that lead to the work and
-     contact sections.
-   - contact_section_view: the contact section is on screen, once per page view.
-   - lang_switch: the visitor changes the language, param to = new language.
+/* Visitor actions for Yandex Metrika goals (counter 112497058) and nana800
+   analytics events (js/nana800-analytics.js).
+
+   Metrika goal                nana800 event
+   - contact_click             contact_clicked {contact_channel} plus
+                               telegram_clicked / email_clicked / phone_clicked /
+                               linkedin_clicked: any way to reach Stepan
+   - contact_linkedin          (covered by linkedin_clicked)
+   - cta_contact               contact_cta_clicked: links and buttons to #contact
+   - cta_projects              projects_cta_clicked: links and buttons to #work
+   - contact_section_view      section_viewed {section: contact}: once per page view
+   - lang_switch {to}          language_changed {new_language, previous_language}
+
+   Every click event carries `place`: the section of the page where it happened.
    One capture-phase listener on document, so links re-rendered by a language
    switch keep being tracked and the language button is still in the DOM. */
 (function () {
@@ -17,6 +22,16 @@
   function goal(name, params) {
     if (typeof window.ym !== "function") return;
     window.ym(COUNTER_ID, "reachGoal", name, params || {});
+  }
+
+  function track(name, props) {
+    var analytics = window.SITE_ANALYTICS;
+    if (analytics) analytics.track(name, props);
+  }
+
+  function flush() {
+    var analytics = window.SITE_ANALYTICS;
+    if (analytics) analytics.flush();
   }
 
   function channelOf(href) {
@@ -36,6 +51,11 @@
     return section.id ? section.id.replace(/-root$/, "") : "footer";
   }
 
+  /* The page stays open after a mail or phone link and after a link to a new tab */
+  function keepsPageOpen(link, channel) {
+    return channel === "email" || channel === "phone" || link.getAttribute("target") === "_blank";
+  }
+
   function onClick(event) {
     var target = event.target;
     if (!target || !target.closest) return;
@@ -43,7 +63,13 @@
     var langBtn = target.closest(".lang__btn");
     if (langBtn) {
       if (!langBtn.classList.contains("is-active")) {
-        goal("lang_switch", { to: langBtn.getAttribute("data-lang") || langBtn.textContent.trim().toLowerCase() });
+        var to = langBtn.getAttribute("data-lang") || langBtn.textContent.trim().toLowerCase();
+        goal("lang_switch", { to: to });
+        track("language_changed", {
+          new_language: to,
+          previous_language: document.documentElement.lang,
+          place: placeOf(langBtn)
+        });
       }
       return;
     }
@@ -57,10 +83,18 @@
     if (channel) {
       goal("contact_click", { channel: channel, place: place });
       if (channel === "linkedin") goal("contact_linkedin", { place: place });
+      track(channel + "_clicked", { place: place });
+      track("contact_clicked", { contact_channel: channel, place: place });
+      if (keepsPageOpen(link, channel)) flush();
       return;
     }
-    if (href === "#contact") goal("cta_contact", { place: place });
-    else if (href === "#work") goal("cta_projects", { place: place });
+    if (href === "#contact") {
+      goal("cta_contact", { place: place });
+      track("contact_cta_clicked", { place: place });
+    } else if (href === "#work") {
+      goal("cta_projects", { place: place });
+      track("projects_cta_clicked", { place: place });
+    }
   }
 
   function watchContactSection() {
@@ -70,6 +104,7 @@
       for (var i = 0; i < entries.length; i++) {
         if (entries[i].isIntersecting) {
           goal("contact_section_view");
+          track("section_viewed", { section: "contact" });
           observer.disconnect();
           return;
         }
