@@ -7,10 +7,12 @@
   var STORE_KEY = "st-lang";
   var SUPPORTED = ["ru", "en", "zh"];
   var C = window.SITE_CONTENT;
-  var SEC = window.SITE_SECTIONS;
-  var FX = window.SITE_EFFECTS;
+  var SEC = window.SITE_SECTIONS || (window.SITE_SECTIONS = {});
 
   var current;
+
+  /* Sections in page order. */
+  var SECTION_ORDER = ["nav", "hero", "proof", "infographic", "approach", "stack", "cases", "about", "contact", "footer"];
 
   /* Sections switched off for now: kept in the codebase, not rendered. */
   var HIDDEN = ["infographic", "approach"];
@@ -74,27 +76,55 @@
     });
   }
 
+  /* A section whose script did not load or that throws is skipped, so the
+     sections after it still render. */
+  function renderSection(key, t) {
+    if (isHidden(key) || typeof SEC[key] !== "function") return;
+    try {
+      SEC[key](key === "nav" ? withVisibleNav(t) : t);
+    } catch (e) {
+      console.error("Section " + key + " failed to render:", e);
+    }
+  }
+
+  function runEffect(name) {
+    var fx = window.SITE_EFFECTS;
+    if (!fx || typeof fx[name] !== "function") return;
+    try {
+      fx[name]();
+    } catch (e) {
+      console.error("Effect " + name + " failed:", e);
+    }
+  }
+
   function renderAll() {
     var t = C[current];
     applyMeta(t);
-    SEC.nav(withVisibleNav(t));
-    SEC.hero(t);
-    SEC.proof(t);
-    if (!isHidden("infographic")) SEC.infographic(t);
-    if (!isHidden("approach")) SEC.approach(t);
-    SEC.stack(t);
-    SEC.cases(t);
-    SEC.about(t);
-    SEC.contact(t);
-    SEC.footer(t);
+    SECTION_ORDER.forEach(function (key) { renderSection(key, t); });
     applyHiddenSections();
-    FX.initEffects();
+    runEffect("initEffects");
+  }
+
+  /* GitHub Pages can answer 503 for a moment right after a deploy. A section
+     script that did not load is requested once more, and the page renders
+     again when it arrives. */
+  function reloadMissingSections() {
+    SECTION_ORDER.forEach(function (key) {
+      if (isHidden(key) || typeof SEC[key] === "function") return;
+      var failed = document.querySelector('script[src*="sections/' + key + '.js"]');
+      if (!failed) return;
+      console.warn("Section script " + key + " did not load, requesting it again");
+      var script = document.createElement("script");
+      script.src = failed.src + (failed.src.indexOf("?") === -1 ? "?" : "&") + "retry=1";
+      script.onload = renderAll;
+      document.body.appendChild(script);
+    });
   }
 
   /* Manual switch (language buttons). Respects the user's choice by
      cancelling any pending intro auto-swap, then persists + renders. */
   function setLang(code) {
-    SEC.hero.cancelIntro();
+    if (SEC.hero && SEC.hero.cancelIntro) SEC.hero.cancelIntro();
     switchLang(code, true);
   }
 
@@ -102,7 +132,7 @@
      `persist` controls whether the choice is saved to localStorage. */
   function switchLang(code, persist) {
     if (SUPPORTED.indexOf(code) === -1 || code === current) return;
-    FX.removeHeroAccentAnnotation();
+    runEffect("removeHeroAccentAnnotation");
     current = code;
     if (persist) {
       try { localStorage.setItem(STORE_KEY, code); } catch (e) { console.warn("localStorage unavailable:", e); }
@@ -115,13 +145,14 @@
      ============================================================ */
   function boot() {
     current = detectLang();
-    if (current !== "zh") {
+    if (current !== "zh" && SEC.hero && SEC.hero.scheduleIntro) {
       SEC.hero.scheduleIntro(current);
     }
     renderAll();
-    FX.initGrain();
-    FX.initNavScroll();
-    FX.initBackToTop();
+    runEffect("initGrain");
+    runEffect("initNavScroll");
+    runEffect("initBackToTop");
+    reloadMissingSections();
   }
 
   window.SITE_APP = { setLang: setLang };
