@@ -1,8 +1,8 @@
 # Stepan Turchenko
 
-> AI integration specialist, fullstack engineer, tech lead and consultant.
+> AI integration specialist, fullstack engineer and tech lead.
 
-Stepan Turchenko brings AI agents and automation into business (Claude Code, AI agents, agent harnesses, workflow automation) and owns the creation of IT products from scratch: mobile, web, serverless, Telegram bots, agentic systems, analytics and infrastructure. More than six years helping IT companies worldwide reach their goals, with products and teams in the US, the UK and Russia.
+He brings AI agents into business. He also builds IT products from scratch and owns the technical side. More than six years of work with teams in the US, the UK and Russia.
 
 ## Results delivered
 - 2 large products in the USA taken to market.
@@ -10,50 +10,58 @@ Stepan Turchenko brings AI agents and automation into business (Claude Code, AI 
 - 24 sites and apps helping entrepreneurs.
 - 100+ agents and harnesses automating business processes.
 
-## What he does
-- AI integration: builds AI agents and the harnesses around them and wires them into existing tools and workflows - shared memory, rules, skills and scheduled agents that take over routine work in product, finance, QA and analytics.
-- Builds IT products from scratch: mobile and backend, payments, analytics, infrastructure, release, and the team around it.
-- Tech lead and consulting: owns the product and the whole technical side, runs interviews and negotiations in English.
+## What you can hire him for
+- AI agents wired into the tools a company already uses.
+- A new mobile or web product, from the first screen to release.
+- Running engineering as a tech lead.
+- Consulting on product and technology.
 
 ## Selected work
-- Painta (https://app.painta.io): an AI drawing coach for iOS, Android, iPad and web - MVP in the App Store in 36 days, 10k+ users, 4.5 stars, Supabase backend, subscriptions, AI agents.
-- Aspect Health (https://www.aspect-health.com): a US women-health platform with $300k+ yearly revenue - 4 Node.js services on Google Cloud, 30+ integrations, team lead of 5.
-- Nana800 (https://nana800.io): his own low-code automation platform - 73 block types, 54 integrations, an MCP server with 44 tools for AI agents.
-- Moscow Sport (https://sport.mos.ru/): the Moscow city sport app, brought back to the stores after a failed contractor.
-- VTB Investments (https://www.vtb.ru/invest/): the investment app of one of Russia's largest banks.
+- Painta (https://app.painta.io): AI app that teaches drawing. 10k+ users, 2,000+ commits.
+- Aspect Health (https://www.aspect-health.com): US women-health app. $300k+ yearly revenue.
+- Nana800 (https://nana800.io): his own no-code automation builder, like n8n. 54 integrations.
+- NANA800 Analytics (https://analytics.nana800.io): his own product analytics, like Amplitude.
+- SuperGovorilka (https://supergovorilka.ru): offline voice typing for Mac and Windows.
+- OMG Browser (https://omgbrowser.online): antidetect browser in a tab.
+- Moscow Sport (https://sport.mos.ru/): the Moscow city sport app.
+- VTB Investments (https://www.vtb.ru/invest/): investment app of VTB bank.
 
 ## What he uses
-AI & Automation: Claude Code, AI Agents, Prompt Engineering, N8N, Cursor, AI workflow automation.
-Frontend & Mobile: React, React Native, TypeScript, Zustand, Expo.
-Backend & Data: Node.js, Nest.js, Next.js, PostgreSQL, MongoDB, Supabase, Redis, RabbitMQ, Microservices.
-DevOps & Cloud: Docker, Dokploy, CI/CD, Google Cloud, AWS, Grafana, Loki, Nginx, Traefik.
-W3-certified in TypeScript and React. Fluent in English. Hackathon prize winner, 2022.
+- AI: Claude Code, AI agents, N8N.
+- AI tools: Cursor, prompt engineering.
+- Frontend: React, TypeScript, Zustand.
+- Mobile: React Native, Expo.
+- Backend: Node.js, Nest.js, Next.js.
+- Also on the backend: Go, microservices.
+- Data: PostgreSQL, MongoDB, Supabase.
+- Cache and queues: Redis, RabbitMQ.
+- Delivery: Docker, Dokploy, CI/CD.
+- Cloud: Google Cloud, AWS.
+- Monitoring: Grafana, Loki.
+- Proxy: Nginx, Traefik.
 
-## Important links
-- Home (Russian): https://personal-info.ru/
-- English version: https://personal-info.ru/en/
-- Chinese version: https://personal-info.ru/zh/
-- Full version for LLM: https://personal-info.ru/llms-full.txt
-- Email: stepanstepan4@gmail.com
-- LinkedIn: https://www.linkedin.com/in/stepanturchenko
-- Telegram (preferred contact): https://t.me/Stepan_Turchenko
-- GitHub: https://github.com/interhub
-- X (Twitter): https://x.com/interhubs
-- Instagram (personal blog about IT business and development): https://www.instagram.com/stepan_turchenko/
+## Articles (in Russian)
+- https://personal-info.ru/blog/vnedrenie-ii-v-biznes/ - how to start with AI in a business.
+- https://personal-info.ru/blog/ii-agenty-dlya-biznesa/ - what an AI agent must not do on its own.
+- https://personal-info.ru/blog/razrabotka-mvp/ - what to agree on before building an MVP.
 
 ## FAQ
 
 Q: Who is Stepan Turchenko?
-A: AI integration specialist, fullstack engineer, tech lead and consultant from Kaliningrad, Russia. More than six years helping IT companies worldwide, with products and teams in the US, the UK and Russia. Brings AI agents and automation into business and owns the creation of IT products from scratch.
-
-Q: What can you hire him for?
-A: AI integration into business processes, building an IT product from scratch (mobile, web, serverless, Telegram bots, analytics, infrastructure), leading an engineering team as tech lead, or consulting on product and technology.
-
-Q: What is his stack?
-A: Claude Code, AI agents, prompt engineering, N8N, Cursor; React, React Native, TypeScript; Node.js, Nest.js, PostgreSQL, Supabase; Docker, CI/CD, Google Cloud, AWS.
-
-Q: What has he built?
-A: Two large products in the USA, eight mid-size businesses in Russia, 24 sites and apps, 100+ agents and harnesses. Among them Painta (AI drawing coach), Aspect Health (US women-health platform), Nana800 (his own low-code automation platform), Moscow Sport (Moscow city sport app), VTB Investments (bank investment app).
+A: An AI integration specialist and fullstack engineer from Kaliningrad, Russia. He works with companies worldwide.
 
 Q: How to contact him?
-A: Write about your product. Preferred: Telegram https://t.me/Stepan_Turchenko. Also email stepanstepan4@gmail.com, phone +7 962 263 98 09 and LinkedIn https://www.linkedin.com/in/stepanturchenko.
+A: Write about your product. Telegram is the fastest way: https://t.me/Stepan_Turchenko.
+
+## Links
+- Russian: https://personal-info.ru/
+- English: https://personal-info.ru/en/
+- Chinese: https://personal-info.ru/zh/
+- Full version: https://personal-info.ru/llms-full.txt
+- Telegram (preferred contact): https://t.me/Stepan_Turchenko
+- Email: stepanstepan4@gmail.com
+- Phone: +7 962 263 98 09
+- LinkedIn: https://www.linkedin.com/in/stepanturchenko
+- GitHub: https://github.com/interhub
+- X (Twitter): https://x.com/interhubs
+- Instagram (blog about IT business): https://www.instagram.com/stepan_turchenko/

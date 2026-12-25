@@ -149,8 +149,10 @@
   color: var(--terracotta);
 }
 .work-cell__oneline { color: var(--ink-soft); font-size: 0.82rem; line-height: 1.45; }
-.work-cell__tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 6px; }
-.work-cell__tags .tag { font-size: 11px; padding: 3px 8px; }
+
+/* collapsed list: two full rows on desktop, four projects on narrower screens */
+.cases__grid.is-collapsed .work-cell:nth-child(n + 7) { display: none; }
+.cases__toggle { display: flex; margin: clamp(16px, 2vw, 24px) auto 0; }
 
 .credential {
   position: relative;
@@ -207,6 +209,7 @@
 
 @media (max-width: 1024px) {
   .cases__grid { grid-template-columns: repeat(2, 1fr); }
+  .cases__grid.is-collapsed .work-cell:nth-child(n + 5) { display: none; }
 }
 
 @media (max-width: 720px) {

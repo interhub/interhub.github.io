@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://personal-info.ru/en/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://personal-info.ru/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://personal-info.ru/" />
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -16,7 +16,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://personal-info.ru/en/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://personal-info.ru/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://personal-info.ru/" />
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -26,19 +26,43 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://personal-info.ru/en/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://personal-info.ru/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://personal-info.ru/" />
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://personal-info.ru/blog/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://personal-info.ru/blog/ii-agenty-dlya-biznesa/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://personal-info.ru/blog/razrabotka-mvp/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://personal-info.ru/blog/vnedrenie-ii-v-biznes/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://personal-info.ru/llms.txt</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://personal-info.ru/llms-full.txt</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

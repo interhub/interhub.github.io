@@ -8,6 +8,26 @@
   var projectStars = UI.projectStars, projectStarCount = UI.projectStarCount, projectStarClass = UI.projectStarClass;
   var ROOT = window.SITE_STATIC.root;
 
+  /* Survives re-rendering on a language switch. */
+  var expanded = false;
+
+  function toggleButton(grid, c) {
+    var button = el("button", { type: "button", class: "btn btn--ghost cases__toggle", "aria-controls": "cases-grid" });
+    function paint() {
+      button.textContent = expanded ? c.showLess : c.showAll + " (" + c.items.length + ")";
+      button.setAttribute("aria-expanded", String(expanded));
+      grid.classList.toggle("is-collapsed", !expanded);
+    }
+    button.addEventListener("click", function () {
+      expanded = !expanded;
+      paint();
+      /* After collapsing, the button is far above the old position. */
+      if (!expanded) button.scrollIntoView({ block: "center" });
+    });
+    paint();
+    return button;
+  }
+
   function renderCases(t) {
     var host = $("cases-root");
     clear(host);
@@ -44,7 +64,7 @@
       ]),
     ]);
 
-    var grid = el("div", { class: "cases__grid" });
+    var grid = el("div", { class: "cases__grid" + (expanded ? "" : " is-collapsed"), id: "cases-grid" });
     c.items.forEach(function (p, i) {
       var num = i + 1 < 10 ? "0" + (i + 1) : String(i + 1);
       var head = el("div", { class: "work-cell__top" }, [
@@ -56,14 +76,12 @@
         head,
         el("p", { class: "mono work-cell__role" }, [p.role]),
         el("p", { class: "lead-body work-cell__oneline" }, [p.oneline]),
-        el("div", { class: "work-cell__tags" }, p.tags.map(function (tag) {
-          return el("span", { class: "tag mono" }, [tag]);
-        })),
       ]);
       if (stars) cell.appendChild(projectStars(stars));
       grid.appendChild(cell);
     });
     inner.appendChild(grid);
+    inner.appendChild(toggleButton(grid, c));
 
     inner.appendChild(el("div", { class: "credential reveal" }, [
       el("p", { class: "credential__text" }, [c.credential.text]),
