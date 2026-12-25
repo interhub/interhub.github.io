@@ -8,6 +8,9 @@
 
   var lastT = null;
 
+  /* A link is either a section of this page (id) or a page of the site (href). */
+  function linkHref(l) { return l.href ? S.root + l.href : "#" + l.id; }
+
   function renderNav(t) {
     lastT = t;
     var host = $("nav-root");
@@ -24,7 +27,7 @@
 
     var links = el("nav", { class: "nav__links", "aria-label": "Primary" },
       t.nav.links.map(function (l) {
-        return el("a", { class: "nav__link", href: "#" + l.id }, [l.label]);
+        return el("a", { class: "nav__link", href: linkHref(l) }, [l.label]);
       })
     );
 
@@ -60,7 +63,7 @@
     clear(host);
     var panel = el("div", { class: "mobile-menu__panel" });
     t.nav.links.forEach(function (l) {
-      var a = el("a", { class: "mobile-menu__link", href: "#" + l.id }, [l.label]);
+      var a = el("a", { class: "mobile-menu__link", href: linkHref(l) }, [l.label]);
       a.addEventListener("click", closeMenu);
       panel.appendChild(a);
     });

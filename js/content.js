@@ -24,6 +24,7 @@ window.SITE_CONTENT = {
         { id: "stack", label: "Стек" },
         { id: "work", label: "Проекты" },
         { id: "about", label: "Обо мне" },
+        { href: "blog/", label: "SEO" },
       ],
       cta: "Связаться",
       menuOpen: "Открыть меню",
