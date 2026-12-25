@@ -20,6 +20,8 @@ He brings AI agents into business. He also builds IT products from scratch and o
 - Painta (https://app.painta.io): AI app that teaches drawing. 10k+ users, 2,000+ commits.
 - Aspect Health (https://www.aspect-health.com): US women-health app. $300k+ yearly revenue.
 - Nana800 (https://nana800.io): his own no-code automation builder, like n8n. 54 integrations.
+- Eshe (https://eshe.space): AI companion for women's health, backend.
+- Fuse Service (https://fuseservice.com): internal system and AI tools.
 - NANA800 Analytics (https://analytics.nana800.io): his own product analytics, like Amplitude.
 - SuperGovorilka (https://supergovorilka.ru): offline voice typing for Mac and Windows.
 - OMG Browser (https://omgbrowser.online): antidetect browser in a tab.

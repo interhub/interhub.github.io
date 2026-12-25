@@ -43,6 +43,10 @@ Stepan Turchenko is an AI integration specialist, fullstack engineer and tech le
 - The team of five brought it back to the stores after a previous contractor.
 - He wrote the YooKassa payment module for React Native.
 
+## Current work
+- Eshe (https://eshe.space): AI companion for women's health. Role: backend developer, NestJS.
+- Fuse Service (https://fuseservice.com): a service company in San Jose. He builds its internal system and AI tools.
+
 ## More of his own products
 - NANA800 Analytics (https://analytics.nana800.io): product analytics for websites and apps, like Amplitude.
 - SuperGovorilka (https://supergovorilka.ru): voice typing for Mac and Windows, works offline.
